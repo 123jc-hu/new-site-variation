@@ -1,0 +1,38 @@
+diff --git a/source/models/BNT/bnt.py b/source/models/BNT/bnt.py
+index f275043..ccc939c 100644
+--- a/source/models/BNT/bnt.py
++++ b/source/models/BNT/bnt.py
+@@ -60,13 +60,13 @@ class BrainNetworkTransformer(BaseModel):
+         super().__init__()
+ 
+         self.attention_list = nn.ModuleList()
+-        forward_dim = config.dataset.node_sz
++        forward_dim = config.dataset.node_feature_sz
+ 
+         self.pos_encoding = config.model.pos_encoding
+         if self.pos_encoding == 'identity':
+             self.node_identity = nn.Parameter(torch.zeros(
+                 config.dataset.node_sz, config.model.pos_embed_dim), requires_grad=True)
+-            forward_dim = config.dataset.node_sz + config.model.pos_embed_dim
++            forward_dim += config.model.pos_embed_dim
+             nn.init.kaiming_normal_(self.node_identity)
+ 
+         sizes = config.model.sizes
+diff --git a/source/models/BNT/components/transformer_encoder.py b/source/models/BNT/components/transformer_encoder.py
+index 7f3c31e..9614994 100644
+--- a/source/models/BNT/components/transformer_encoder.py
++++ b/source/models/BNT/components/transformer_encoder.py
+@@ -13,11 +13,11 @@ class InterpretableTransformerEncoder(TransformerEncoderLayer):
+         self.attention_weights: Optional[Tensor] = None
+ 
+     def _sa_block(self, x: Tensor,
+-                  attn_mask: Optional[Tensor], key_padding_mask: Optional[Tensor]) -> Tensor:
++                  attn_mask: Optional[Tensor], key_padding_mask: Optional[Tensor], is_causal: bool = False) -> Tensor:
+         x, weights = self.self_attn(x, x, x,
+                                     attn_mask=attn_mask,
+                                     key_padding_mask=key_padding_mask,
+-                                    need_weights=True)
++                                    need_weights=True, is_causal=is_causal)
+         self.attention_weights = weights
+         return self.dropout1(x)
+ 

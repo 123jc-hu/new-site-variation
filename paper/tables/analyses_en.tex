@@ -1,0 +1,14 @@
+\begin{table}[tbp]\centering\renewcommand{\baselinestretch}{1}\footnotesize
+\caption{The analyses of this study, their estimands, the information each uses from a held-out site for fitting, and the labels that enter its endpoint. Classifier analyses hold out one site at a time; the heterogeneity analysis uses all sites. All SRPBS analyses use the 178 regions selected from the coverage of all quality-controlled participants, including those later held out; that step used images but no labels.}\label{tab:analyses}
+\resizebox{\linewidth}{!}{\begin{tabular}{>{\raggedright}p{0.2\linewidth}>{\raggedright}p{0.27\linewidth}>{\raggedright}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}}
+\toprule
+Analysis & Estimand & Cohorts & Held-out site information for fitting; labels for the endpoint\\
+\midrule
+Between-site variance and prediction intervals (Section~\ref{sec:pi}) & Between-site variance of within-site AUC; its spread under resampling within one site; observed AUC of a site with given group sizes & All & Numbers of patients and controls for the interval; labels only to score coverage\\
+Heterogeneity of the contrast (Section~\ref{sec:hetero}) & Energy of site deviations of $\Delta_s$ relative to sampling noise and to the mean contrast & All & None held out: all sites and labels enter, descriptively\\
+Scanner projection (Section~\ref{sec:ts}) & Change in within-site AUC when the scanner subspace is removed & MDD, SZ & None; traveling-subject counterparts of non-training sites excluded at every level\\
+Method comparisons (Section~\ref{sec:power}) & Paired difference in within-site AUC; minimal detectable difference & All & None, except per-site reference points (R4), computed from the site's unlabeled images\\
+Score location and operating points (Section~\ref{sec:operating}) & Shift of site scores; balanced accuracy, sensitivity and specificity & All & None for the out-of-site threshold; unlabeled scores or 15 controls for centering; half of the labels for the local reference\\
+\bottomrule
+\end{tabular}}
+\end{table}

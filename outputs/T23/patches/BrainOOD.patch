@@ -1,0 +1,75 @@
+--- a/GOOD/__init__.py
++++ b/GOOD/__init__.py
+@@ -1,3 +1,2 @@
+ from .utils import config_summoner, args_parser
+ from .utils.register import register
+-from . import data, networks, ood_algorithms
+--- a/GOOD/utils/__init__.py
++++ b/GOOD/utils/__init__.py
+@@ -4,4 +4,3 @@
+ """
+ from .config_reader import config_summoner
+ from .args import args_parser
+-from .logger import load_logger
+--- a/GOOD/networks/models/GDGMT.py
++++ b/GOOD/networks/models/GDGMT.py
+@@ -55,7 +55,7 @@
+         self.entropy_loss = self.gnn.ent_loss
+         att_log_logits = self.extractor(emb, data.edge_index, data.batch)
+ 
+-        self.causal_adj = generate_adjacency_matrices(data.edge_index, att_log_logits.squeeze(), batch_size).clone()
++        self.causal_adj = generate_adjacency_matrices(data.edge_index, att_log_logits.squeeze(), batch_size, self.config.dataset.dim_node).clone()
+ 
+         att = self.sampling(att_log_logits, self.training)
+ 
+@@ -219,7 +219,7 @@
+         if isinstance(module, MessagePassing):
+             module._apply_sigmoid = False
+             module.__explain__ = True
+-            module._explain = True
++            module.explain = True
+             module.__edge_mask__ = mask
+             module._edge_mask = mask
+ 
+@@ -231,7 +231,7 @@
+     for module in model.modules():
+         if isinstance(module, MessagePassing):
+             module.__explain__ = False
+-            module._explain = False
++            module.explain = False
+             module.__edge_mask__ = None
+             module._edge_mask = None
+ 
+--- a/GOOD/networks/models/GINs.py
++++ b/GOOD/networks/models/GINs.py
+@@ -109,8 +109,8 @@
+             raise NotImplementedError
+         else:
+             self.encoder = GINEncoder(config, **kwargs)
+-            self.hp_encoder = HPGINEncoder(config, **kwargs)
+-            self.mask_emb = nn.Parameter(torch.randn(config.model.dim_hidden, config.model.dim_hidden), requires_grad=True)
++            self.hp_encoder = HPGINEncoder(config, without_embed=True, **kwargs)
++            self.mask_emb = nn.Parameter(torch.randn(config.dataset.dim_node, config.model.dim_hidden), requires_grad=True)
+             self.feat_dropout = nn.Dropout(config.ood.feature_dropout)
+             # self.fuse = nn.Linear(2 * config.model.dim_hidden, config.model.dim_hidden)
+             # self.fuse = nn.Linear(config.model.dim_hidden, config.model.dim_hidden)
+@@ -145,7 +145,7 @@
+         if kwargs.get('without_readout'):
+             self.ent_loss = self.entropy_loss(single_mask)
+             post_diffusion = self.hp_encoder(out_readout, edge_index, batch, batch_size, **kwargs)
+-            post_diffusion = post_diffusion.view(-1, dim, dim)
++            post_diffusion = post_diffusion.view(bz, dim, -1)
+             inner_product = torch.bmm(post_diffusion, post_diffusion.transpose(1, 2))  # Shape: (bz, n, n)
+             result_x = torch.tanh(inner_product).view(-1, dim)
+             loss = self.mse_loss(result_x * mask, x)
+--- a/GOOD/networks/models/GINvirtualnode.py
++++ b/GOOD/networks/models/GINvirtualnode.py
+@@ -81,7 +81,7 @@
+             raise NotImplementedError
+         else:
+             self.encoder = vGINEncoder(config, **kwargs)
+-            self.hp_encoder = HPvGINEncoder(config, **kwargs)
++            self.hp_encoder = HPvGINEncoder(config, without_embed=True, **kwargs)
+             self.edge_feat = False
+ 
+ 

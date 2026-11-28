@@ -1,0 +1,16 @@
+# Versions used for all results (Python 3.12.12)
+numpy==2.4.2
+pandas==3.0.1
+scipy==1.17.1
+scikit-learn==1.8.0
+matplotlib==3.10.8
+torch==2.10.0
+nilearn==0.14.1
+nibabel==5.5.0
+antspyx==0.6.3
+pytest==9.1.1
+# Only for the published deep models (published_methods_benchmark.py)
+omegaconf==2.3.0
+torch-geometric==2.8.1
+torch-scatter==2.1.2
+torch-sparse==0.6.18

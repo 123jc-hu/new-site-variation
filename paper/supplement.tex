@@ -1,0 +1,498 @@
+% Supplementary material (NeuroImage).
+\documentclass[11pt]{article}
+\pdfsuppressptexinfo=-1% do not copy the producer metadata of included figure files
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,longtable,graphicx}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\setlength{\emergencystretch}{1.5em}
+\title{Supplementary material for\\ ``Small sites and shifted scores in the evaluation of multi-site psychiatric fMRI classifiers''}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Preprocessing and quality control}\label{supp:qc}
+
+Fig.~\ref{fig:data} shows the participants of each site after quality control and the traveling-subject runs used.
+
+\begin{figure}[h]\centering\includegraphics[width=\linewidth]{figures/figS_data.pdf}\caption{Cohorts and traveling-subject data. (a--c) Patients (gold) and controls (green) at each site of the three case-control cohorts after quality control, sites ordered by size. (d) Resting-state runs of the traveling subjects at each site that entered the estimate of scanner bias (bars; first day only at ATT), and the number of subjects with at least one run kept.}\label{fig:data}\end{figure}
+
+The SRPBS open release contains 1,410 participants. All were preprocessed with the pipeline of Section~2.2 of the main text. Head motion led to the exclusion of participants whose mean framewise displacement exceeded 0.3~mm or who had more than 20\% of frames above 0.5~mm; coverage led to the removal of 12 of the 190 CC200 regions and then to the exclusion of participants with any remaining region less than half inside the field of view. Registration outliers, defined per protocol as a correlation between the mean EPI and the template below the median minus three median absolute deviations, were inspected visually; none was excluded. Motion correction used ANTs (BOLDRigid, mean EPI as target, identity initialization); the T1-weighted image was corrected with N4 and registered to the template with SyN, and the mean EPI was registered rigidly to it with Mattes mutual information. Framewise displacement converted rotations to displacements at a 50~mm radius, and motion exclusion preceded the coverage step. Confounds were removed from the region signals with the signal cleaning of Nilearn (linear detrending, 0.01 to 0.1~Hz, no standardization). Table~\ref{tab:qc} gives the numbers kept per site and diagnosis in the two tasks.
+
+\begin{table}[h]\centering\small
+\caption{SRPBS participants before and after quality control, by site and diagnosis.}\label{tab:qc}
+\begin{tabular}{lrrrr}
+\toprule
+Site & Patients before & Patients kept & Controls before & Controls kept\\
+\midrule
+\multicolumn{5}{l}{\textit{Major depressive disorder}}\\
+COI & 71 & 48 & 124 & 87\\
+HKH & 33 & 7 & 29 & 8\\
+HRC & 16 & 16 & 49 & 49\\
+HUH & 57 & 55 & 67 & 64\\
+KUT & 16 & 16 & 159 & 148\\
+UTO & 62 & 59 & 96 & 92\\
+\multicolumn{5}{l}{\textit{Schizophrenia}}\\
+KTT & 47 & 30 & 75 & 56\\
+KUT & 45 & 39 & 159 & 148\\
+SWA & 19 & 13 & 101 & 95\\
+UTO & 36 & 35 & 96 & 92\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The traveling-subject runs were preprocessed with the same pipeline, cut to 233 volumes after the first four were removed, and restricted to the same 178 regions. Of 405 runs, 20 were excluded for motion and none for coverage or registration; all excluded runs came from two sites (YC1 and YC2). As a check of the correspondence between runs and participants, each run identified its participant among the runs of other sites in 99.5\% of cases (criterion fixed in advance: at least 60\%). For ABIDE-I we used the released C-PAC time series without further preprocessing (Section~2.1). Table~\ref{tab:demo} gives age, sex, motion and scan length per site and group (post hoc).
+
+\begin{small}
+\begin{longtable}{llrlrrrlrrr}
+\caption{Participants per site and group: number, age in years (mean and standard deviation), percentage of females and mean framewise displacement in mm (post hoc). Sex coding 1 male, 2 female in both sources; ABIDE-I motion from the released phenotype file (missing for one participant), SRPBS motion computed in our preprocessing. Volumes: median number of time points analyzed.}\label{tab:demo}\\
+\toprule
+Cohort & Site & \multicolumn{4}{c}{Patients} & \multicolumn{4}{c}{Controls} & Volumes\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+ & & $n$ & Age & F\% & FD & $n$ & Age & F\% & FD & \\
+\midrule
+\endfirsthead
+\toprule
+Cohort & Site & \multicolumn{4}{c}{Patients} & \multicolumn{4}{c}{Controls} & Volumes\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+ & & $n$ & Age & F\% & FD & $n$ & Age & F\% & FD & \\
+\midrule
+\endhead
+ABIDE-I & CALTECH & 19 & 27.4 (10.3) & 21 & 0.07 & 18 & 28.0 (10.9) & 22 & 0.07 & 146 \\
+ABIDE-I & CMU & 14 & 26.4 (5.8) & 21 & 0.30 & 13 & 26.8 (5.7) & 23 & 0.29 & 316 \\
+ABIDE-I & KKI & 20 & 10.0 (1.4) & 20 & 0.20 & 28 & 10.0 (1.2) & 29 & 0.10 & 152 \\
+ABIDE-I & LEUVEN & 29 & 17.8 (5.0) & 10 & 0.10 & 34 & 18.2 (5.1) & 15 & 0.09 & 246 \\
+ABIDE-I & MAX\_MUN & 24 & 26.1 (14.9) & 12 & 0.15 & 28 & 24.6 (8.8) & 4 & 0.12 & 116 \\
+ABIDE-I & NYU & 75 & 14.7 (7.1) & 13 & 0.08 & 100 & 15.7 (6.2) & 26 & 0.06 & 176 \\
+ABIDE-I & OHSU & 12 & 11.4 (2.2) & 0 & 0.06 & 14 & 10.1 (1.1) & 0 & 0.13 & 78 \\
+ABIDE-I & OLIN & 19 & 16.5 (3.4) & 16 & 0.20 & 15 & 16.7 (3.6) & 13 & 0.17 & 206 \\
+ABIDE-I & PITT & 29 & 19.0 (7.3) & 14 & 0.15 & 27 & 18.9 (6.6) & 15 & 0.16 & 196 \\
+ABIDE-I & SBL & 15 & 35.0 (10.4) & 0 & 0.16 & 15 & 33.7 (6.6) & 0 & 0.16 & 196 \\
+ABIDE-I & SDSU & 14 & 14.7 (1.8) & 7 & 0.13 & 22 & 14.2 (1.9) & 27 & 0.07 & 176 \\
+ABIDE-I & STANFORD & 19 & 10.0 (1.6) & 21 & 0.11 & 20 & 10.0 (1.6) & 20 & 0.11 & 176 \\
+ABIDE-I & TRINITY & 22 & 16.8 (3.2) & 0 & 0.13 & 25 & 17.1 (3.8) & 0 & 0.09 & 146 \\
+ABIDE-I & UCLA & 54 & 13.0 (2.5) & 11 & 0.24 & 44 & 13.0 (1.9) & 14 & 0.12 & 116 \\
+ABIDE-I & UM & 66 & 13.2 (2.4) & 14 & 0.23 & 74 & 14.8 (3.6) & 24 & 0.09 & 296 \\
+ABIDE-I & USM & 46 & 23.5 (8.3) & 0 & 0.16 & 25 & 21.3 (8.4) & 0 & 0.12 & 236 \\
+ABIDE-I & YALE & 28 & 12.7 (3.0) & 29 & 0.13 & 28 & 12.7 (2.8) & 29 & 0.09 & 196 \\
+MDD & COI & 48 & 43.2 (12.1) & 50 & 0.21 & 87 & 49.9 (12.9) & 61 & 0.22 & 236 \\
+MDD & HKH & 7 & 41.7 (12.3) & 43 & 0.15 & 8 & 46.6 (8.0) & 62 & 0.13 & 103 \\
+MDD & HRC & 16 & 40.5 (11.5) & 62 & 0.14 & 49 & 41.7 (11.7) & 73 & 0.14 & 139 \\
+MDD & HUH & 55 & 43.2 (12.3) & 45 & 0.13 & 64 & 34.5 (12.9) & 58 & 0.13 & 139 \\
+MDD & KUT & 16 & 42.6 (12.5) & 38 & 0.15 & 148 & 35.9 (13.4) & 41 & 0.17 & 236 \\
+MDD & UTO & 59 & 38.2 (11.4) & 41 & 0.13 & 92 & 46.7 (15.5) & 66 & 0.15 & 236 \\
+SZ & KTT & 30 & 36.3 (9.6) & 53 & 0.17 & 56 & 27.9 (8.4) & 45 & 0.15 & 173 \\
+SZ & KUT & 39 & 42.3 (10.8) & 56 & 0.18 & 148 & 35.9 (13.4) & 41 & 0.17 & 236 \\
+SZ & SWA & 13 & 41.4 (9.0) & 31 & 0.20 & 95 & 28.0 (7.7) & 16 & 0.17 & 236 \\
+SZ & UTO & 35 & 31.1 (10.3) & 34 & 0.15 & 92 & 46.7 (15.5) & 66 & 0.15 & 236 \\
+\bottomrule
+\end{longtable}
+\end{small}
+
+
+\section{Representations, site corrections and deep models}\label{supp:methods}
+
+Table~\ref{tab:factorial} gives the within-site AUC under leave-one-site-out evaluation for four representations crossed with three ways of handling sites. R1: Fisher-transformed Pearson correlations; R2: Fisher-transformed Ledoit-Wolf correlations; R3: tangent space with the reference point of the training participants (the baseline of the main text); R4: tangent space with a reference point per site, computed without labels from that site's participants, including the held-out site. M0: standardization and logistic regression; L1: a separate intercept for each training site, set to zero for a new site; L3: a logistic loss on the score differences of all patient-control pairs within each training site, in which an additive shift of a site cancels~\citep{hu2026}. The inverse penalty was selected inside each training set as in Section~2.2. Global signal regression (gsr) is shown for SRPBS as a sensitivity analysis.
+
+\begin{table}[h]\centering\small
+\caption{Within-site AUC under leave-one-site-out evaluation for each representation (R1--R4) and site handling (M0, L1, L3).}\label{tab:factorial}
+\begin{tabular}{llccccc}
+\toprule
+Representation & Site handling & MDD & MDD gsr & SZ & SZ gsr & ABIDE-I\\
+\midrule
+R1 & M0 & 0.613 & 0.625 & 0.786 & 0.791 & 0.746\\
+R1 & L1 & 0.612 & 0.605 & 0.788 & 0.796 & 0.748\\
+R1 & L3 & 0.611 & 0.621 & 0.787 & 0.792 & 0.750\\
+R2 & M0 & 0.603 & 0.624 & 0.789 & 0.788 & 0.746\\
+R2 & L1 & 0.610 & 0.611 & 0.790 & 0.797 & 0.747\\
+R2 & L3 & 0.609 & 0.620 & 0.787 & 0.791 & 0.751\\
+R3 & M0 & 0.624 & 0.637 & 0.799 & 0.788 & 0.757\\
+R3 & L1 & 0.610 & 0.637 & 0.800 & 0.790 & 0.758\\
+R3 & L3 & 0.616 & 0.647 & 0.800 & 0.784 & 0.757\\
+R4 & M0 & 0.584 & 0.616 & 0.799 & 0.785 & 0.755\\
+R4 & L1 & 0.614 & 0.648 & 0.800 & 0.793 & 0.758\\
+R4 & L3 & 0.615 & 0.652 & 0.801 & 0.788 & 0.757\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The difference between R3 and R1 (with M0) was $+0.011$ in MDD, $+0.013$ in SZ and $+0.011$ in ABIDE-I, which met neither the criterion for a gain of the representation (at least $0.02$ in all cohorts) nor that for no gain (below $0.01$ in all cohorts). Site intercepts and within-site pairs changed the within-site AUC of R3 by at most $0.014$.
+
+Five published deep models were run under the same leave-one-site-out splits with their published configurations; only the training epoch was selected, on 20\% of the training participants stratified by site and diagnosis. Each model was first run in the setting of its original publication on ABIDE-I to check the implementation. BrainGNN~\citep{li2021braingnn} reached an AUC of $0.576\pm0.067$ over five seeds, against $0.624\pm0.035$ reported by \citet{kan2022}; the difference exceeded the margin of 0.03 fixed in advance, and the model was not carried forward. The original inputs of BrainOOD and DeCI could not be rebuilt, so for these two models the check served as a reference only. BrainOOD, with its grouping of sites rebuilt on our CC200 series (the original used the Schaefer atlas), reached 0.640 against 0.635 reported. DeCI models each regional time series and requires series of equal length; the original used the AAL atlas and the 120-frame subset of ABIDE. With CC200 series cut to the first 120 frames and shorter series padded with zeros, it reached $0.561\pm0.014$ under the original five-fold protocol against $0.637\pm0.013$ reported, so its row in Table~\ref{tab:deep} reflects this adapted input and does not test the published model. Table~\ref{tab:deep} gives the within-site AUC of the remaining four models (logits averaged over three seeds) with the two linear baselines. In the original split protocol of the Brain Network Transformer, the tangent-space classifier reached 0.768 against 0.718 for that model on the authors' processed data and 0.770 against 0.752 on ours, so it was not below the model by more than the internal margin of 0.01.
+
+\begin{table}[h]\centering\small
+\caption{Within-site AUC under leave-one-site-out evaluation of four published deep models and two linear baselines.}\label{tab:deep}
+\begin{tabular}{lccc}
+\toprule
+Model & ABIDE-I & MDD & SZ\\
+\midrule
+Tangent space and logistic regression (R3+M0) & 0.757 & 0.624 & 0.799\\
+Correlation and logistic regression (R1+M0) & 0.746 & 0.612 & 0.786\\
+Brain Network Transformer~\citep{kan2022} & 0.730 & 0.603 & 0.787\\
+BrainNetCNN~\citep{kawahara2017} & 0.714 & 0.598 & 0.779\\
+BrainOOD~\citep{xu2025brainood} & 0.648 & 0.549 & 0.672\\
+DeCI~\citep{yu2026deci} (adapted input) & 0.530 & 0.504 & 0.505\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The training and validation sites of \citet{yamashita2020} in the open release}\label{supp:split}
+
+\citet{yamashita2020} trained a marker of depression on four SRPBS sites (COI, KUT, UTO and controls of SWA) and validated it on independent sites, three of which (HKH, HRC, HUH) are in the open release. The open release lacks two of the original validation sources, and our atlas, preprocessing and classifier differ; the original validation sites were also harmonized with ComBat with clinical and demographic covariates~\citep{yamashita2020}, and we did not apply this step. With these differences, we trained on the same four sites and tested on HKH, HRC and HUH, with the baseline of the main text and with an approximation of the published classifier (Fisher-transformed correlations, L1-penalized logistic regression, ten undersampled ensembles, threshold 0.5), each without correction and with a traveling-subject correction of the training sites.
+
+\begin{table}[h]\centering\small
+\caption{AUC on HKH, HRC and HUH after training on COI, KUT, UTO and SWA controls. Within pairs and cross pairs: AUC over patient-control pairs from the same site and from different sites (Eq.~1 of the main text).}\label{tab:split}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccccc}
+\toprule
+Classifier & Pooled & Within-site mean & Within pairs & Cross pairs & HKH & HRC / HUH\\
+\midrule
+Tangent space, no correction & 0.572 & 0.578 & 0.564 & 0.578 & 0.482 & 0.723 / 0.529\\
+L1 ensemble, no correction & 0.616 & 0.615 & 0.641 & 0.594 & 0.571 & 0.630 / 0.645\\
+Tangent space, traveling-subject correction & 0.593 & 0.614 & 0.578 & 0.605 & 0.589 & 0.703 / 0.550\\
+L1 ensemble, traveling-subject correction & 0.592 & 0.586 & 0.626 & 0.562 & 0.554 & 0.565 / 0.641\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The pooled AUC was $0.572$ to $0.616$ and was close to the within-site AUC (cross-site minus within-site pairs $-0.017$ on average). Because of the differences listed above, these values do not bear on the published result.
+
+\section{Local labels, covariates and scan length}\label{supp:local}
+
+This section asks what refitting the model gains when a new site can provide labels for a few patients and controls; adjusting only the threshold is treated in Section~\ref{supp:operating}.
+
+\textbf{A few labels from the new site.} At each held-out site with at least $m+5$ patients and $m+5$ controls, we drew $m=8$ patients and 8 controls as labeled data (20 draws) and evaluated on the rest; this excluded HKH in MDD and OHSU in ABIDE-I. A logistic regression centered on the pooled weights (penalty $\lambda\|w-w_0\|^2$) gained over the pooled model mainly at KUT and HRC in MDD (about $+0.10$), the two sites with the lowest share of patients (0.10 and 0.25); at COI, HUH and UTO the gain was 0 to $+0.03$. In SZ the gain was $-0.001$ to $+0.034$, and in ABIDE-I it was close to zero at most sites. A version that shrank each site towards the others in proportion to the estimated heterogeneity did not improve on the centered model (MDD $-0.054$, SZ $-0.008$, ABIDE-I $-0.003$), and a subspace of the site deviations estimated from the other sites did not either (MDD $-0.060$, SZ $-0.017$, ABIDE-I $-0.001$).
+
+\textbf{Covariates.} Within sites, patients and controls differed in age (Cohen's $d$ from $-0.62$ to $+0.69$ in MDD and from $-1.19$ to $+1.60$ in SZ) and less in motion. Removing linear effects of age, sex and mean framewise displacement within sites did not reduce the advantage of local models in MDD (from $+0.032$ to $+0.040$), so linear effects of these covariates do not explain this advantage. In SZ, the adjustment raised the pooled model from $0.799$ to $0.818$, mostly at UTO, where patients were younger.
+
+\textbf{Severity.} In MDD, adjusting patients along a severity direction estimated from within-site variation of the BDI-II score increased the excess heterogeneity instead of reducing it (explained fraction $-0.23$, against $-0.085$ at the 95th percentile of a permutation null); this adjustment does not account for the between-site differences.
+
+\textbf{Scan length.} Scan length varied between protocols (107 to 284 volumes) and correlated with the Ledoit-Wolf shrinkage of each participant (Spearman $-0.59$ in MDD, $-0.43$ in ABIDE-I). A fixed shrinkage for all participants did not improve the operating points at held-out sites.
+
+\section{Operating points}\label{supp:operating}
+
+This section asks, without retraining and adjusting only the threshold, what information a new site must provide and what decisions each choice yields: without labels, a threshold chosen on out-of-site scores of the training sites (main text Section~3.5); with a few controls, centering on their mean or a threshold at a quantile of their scores.
+
+\textbf{Thresholds from local controls only.} Using $k$ controls of the new site, the threshold at the $\lceil(1-\alpha)(k+1)\rceil$-th order statistic of their scores, the label-conditional conformal threshold of \citet{vovk2012}, gives a specificity of at least $1-\alpha$ on average over draws of the calibration controls, provided these and the site's other controls are exchangeable; a higher order statistic holds this specificity with a chosen probability, as in the umbrella algorithm of Neyman-Pearson classification~\citep{tong2018}. Sites with at least $k+5$ controls and 5 patients entered: 16, 5 and 4 sites in ABIDE-I, MDD and SZ for $k=9$, and 12, 5 and 4 for $k=15$. For every $k$ and $\alpha$, the mean specificity over sites matched the theoretical value $\lceil(1-\alpha)(k+1)\rceil/(k+1)$, and the price was sensitivity (Table~\ref{tab:localq}). For example, with 15 controls and a target of 80\%, the 13th lowest score gave a mean specificity of about 0.81, with sensitivity 0.59 in ABIDE-I, 0.32 in MDD and 0.66 in SZ.
+
+\begin{table}[h]\centering\small
+\caption{Thresholds at a quantile of local controls only: mean specificity and sensitivity over sites ($C=0.001$). $r=\lceil(1-\alpha)(k+1)\rceil$ is the rank taken from the lowest score, and the theoretical value is the expected specificity $r/(k+1)$ averaged over draws of the calibration controls. Numbers of sites are given in the text.}\label{tab:localq}
+\begin{tabular}{rrrcccccc}
+\toprule
+ & & & \multicolumn{2}{c}{ABIDE-I} & \multicolumn{2}{c}{MDD} & \multicolumn{2}{c}{SZ}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+$k$ & $1-\alpha$ & $r$ (theory) & Spec. & Sens. & Spec. & Sens. & Spec. & Sens.\\
+\midrule
+9 & 0.9 & 9 (0.900) & 0.900 & 0.321 & 0.899 & 0.185 & 0.891 & 0.487\\
+9 & 0.8 & 8 (0.800) & 0.795 & 0.551 & 0.788 & 0.337 & 0.796 & 0.634\\
+15 & 0.9 & 15 (0.938) & 0.939 & 0.253 & 0.936 & 0.125 & 0.936 & 0.384\\
+15 & 0.8 & 13 (0.813) & 0.807 & 0.591 & 0.810 & 0.317 & 0.806 & 0.657\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\textbf{Class-conditional conformal sets.} Sets built from the quantiles of the training sites covered at least one class at the nominal rate on average, but did not halve the number of under-covered site-by-class cells in MDD, and in ABIDE-I most sets contained both classes. They are reported as description only.
+
+\textbf{Default and out-of-site thresholds.} Table~\ref{tab:thr} gives the means over sites behind Fig.~5 of the main text (post hoc). These out-of-site scores reused the reference point of the outer training set. Recomputing it for each left-out training site changed mean balanced accuracy with the out-of-site threshold by $-0.003$ in ABIDE-I, $-0.013$ in MDD and $-0.006$ in SZ (to 0.676, 0.556 and 0.743); in MDD, sensitivity rose to 0.50 and specificity fell to 0.61. The threshold loss of the criterion in Section~\ref{supp:criteria} became $+0.006$, $+0.005$ and $-0.018$, still at most 0.02 in ABIDE-I and MDD.
+
+\begin{table}[h]\centering\small
+\caption{Mean over held-out sites of balanced accuracy (BA), sensitivity and specificity with the default threshold (probability 0.5) and with the threshold chosen on out-of-site training scores; fixed $C=0.001$.}\label{tab:thr}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Default threshold} & \multicolumn{3}{c}{Out-of-site threshold}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Cohort & BA & Sensitivity & Specificity & BA & Sensitivity & Specificity\\
+\midrule
+ABIDE-I & 0.688 & 0.656 & 0.720 & 0.679 & 0.663 & 0.695\\
+MDD & 0.513 & 0.149 & 0.876 & 0.569 & 0.418 & 0.720\\
+SZ & 0.519 & 0.038 & 1.000 & 0.749 & 0.758 & 0.740\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Ranking, location and centering.} Table~\ref{tab:center} gives the results behind Section~3.5 of the main text (post hoc, with reading rules fixed before the runs). Relative location is computed within each fold, because the scores of different held-out sites come from different outer models; between-site standard deviations of raw control means mix site shifts with differences between these models and were not interpreted. By the rule fixed beforehand, which used the absolute control location, the within-site AUC alone explained 87\% of the between-site variance of balanced accuracy at the out-of-site threshold and location less than 0.1\% (mainly ranking); the signed control location explained 92\% of the variance of specificity and 53\% of that of sensitivity. Because the threshold that maximizes balanced accuracy lies at the midpoint of the two group means under equal-variance normal distributions, the absolute midpoint location is the appropriate variable for balanced accuracy; it explained 16\% of its variance (post hoc correction). The binormal loss of balanced accuracy due to location averaged 0.021, 0.026 and 0.010 in ABIDE-I, MDD and SZ, reached 0.059 at UTO, 0.056 at LEUVEN, 0.053 at SBL and 0.051 at COI, and correlated at $-0.55$ with the residual of balanced accuracy after AUC. The between-site standard deviations of midpoint location and of $d'/2$ were 0.54 and 0.19 in ABIDE-I, 0.97 and 0.09 in MDD, and 0.37 and 0.37 in SZ. Local-control centering was compared with the out-of-site threshold on the same remaining participants in each draw. The between-site standard deviation of specificity fell by 21\%, 16\% and 47\%, and no cohort met the rule; the specificity of a site varied between draws by 0.15, 0.12 and 0.10 with centering and by 0.09, 0.02 and 0.02 with the out-of-site threshold. Earlier computations that evaluated the out-of-site threshold on all participants (8\%, 15\% and 46\%) or averaged each site over draws before taking the between-site standard deviation (69\%, 29\% and 70\%, meeting the rule in ABIDE-I) gave different reductions; the second removes the estimation noise of each deployment. Unlabeled centering also follows the share of patients at each site (0.10 to 0.47 in MDD). Table~\ref{tab:pairs} gives the predicted and observed score shifts between protocol-matched sites.
+
+\begin{table}[h]\centering\small
+\caption{Thresholds before and after centering ($C=0.001$): number of sites, means over sites of balanced accuracy (BA), sensitivity and specificity, their between-site standard deviations (SD), and the between-site SD of relative location. Local-control centering and the out-of-site threshold in the row above it are evaluated on the same remaining participants in each draw and averaged over 50 draws (sites with at least 20 controls); location SD before centering uses all participants of these sites.}\label{tab:center}
+\resizebox{\linewidth}{!}{\begin{tabular}{llccccccc}
+\toprule
+Cohort & Threshold & Sites & BA & Sensitivity & Specificity & SD sens. & SD spec. & SD location\\
+\midrule
+ABIDE-I & Out-of-site, all sites & 17 & 0.679 & 0.663 & 0.695 & 0.204 & 0.183 & 0.52\\
+ & Unlabeled centering & 17 & 0.690 & 0.674 & 0.705 & 0.130 & 0.113 & \\
+ & Out-of-site, same participants & 12 & 0.687 & 0.701 & 0.673 & 0.204 & 0.197 & 0.49\\
+ & Local-control centering & 12 & 0.720 & 0.694 & 0.746 & 0.136 & 0.155 & 0.39\\
+MDD & Out-of-site, all sites & 6 & 0.569 & 0.418 & 0.720 & 0.314 & 0.240 & 0.88\\
+ & Unlabeled centering & 6 & 0.532 & 0.579 & 0.485 & 0.239 & 0.148 & \\
+ & Out-of-site, same participants & 5 & 0.559 & 0.330 & 0.788 & 0.269 & 0.203 & 0.76\\
+ & Local-control centering & 5 & 0.579 & 0.665 & 0.493 & 0.210 & 0.171 & 0.43\\
+SZ & Out-of-site, all sites & 4 & 0.749 & 0.758 & 0.740 & 0.112 & 0.182 & 0.58\\
+ & Unlabeled centering & 4 & 0.724 & 0.736 & 0.712 & 0.172 & 0.036 & \\
+ & Out-of-site, same participants & 4 & 0.749 & 0.758 & 0.739 & 0.112 & 0.186 & 0.58\\
+ & Local-control centering & 4 & 0.713 & 0.736 & 0.691 & 0.180 & 0.099 & 0.26\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[h]\centering\small
+\caption{Score shift between protocol-matched sites $k$ and $l$ predicted from the traveling-subject biases and observed in the control means, both in within-site standard deviations, for one model trained without the two sites (post hoc).}\label{tab:pairs}
+\begin{tabular}{lllccc}
+\toprule
+Cohort & $k$ & $l$ & Predicted & Observed & Same sign\\
+\midrule
+MDD & COI & KUT & 0.36 & 0.33 & yes\\
+MDD & COI & UTO & $-0.02$ & 0.03 & no\\
+MDD & KUT & UTO & $-0.57$ & $-0.54$ & yes\\
+SZ & KUT & SWA & $-0.46$ & 0.66 & no\\
+SZ & KUT & UTO & $-1.64$ & $-0.57$ & yes\\
+SZ & SWA & UTO & $-0.06$ & $-0.85$ & yes\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Further results on heterogeneity}\label{supp:hetero}
+
+\textbf{Calibration of the null distributions.} Neither null distribution passed the calibration rule fixed in advance, which required both data-generating schemes. With each site's own covariance, both tests rejected a true null in 3.5\% to 7.5\% of simulations; with residuals drawn from the pooled residuals of each cohort, resampling with replacement rejected in 0\% to 0.5\% and sign flipping in 1.5\% to 3\%. Sign flipping rejected 3 of 200 times in MDD and SZ (1.5\%, binomial 95\% interval 0.3\% to 4.3\%), so the rule was missed by one rejection in each of the two cohorts. As description, the observed $Q$ lay at the 77.9th, 100th and 99.4th percentiles of the sign-flip null in ABIDE-I, MDD and SZ, and at the 87.3rd, 97.8th and 93.5th percentiles of the null obtained by resampling with replacement.
+
+\textbf{Split-half estimates.} Splitting each held-out site's patients and controls in half and taking the inner product of the two halves' deviations from the mean contrast of the other sites gives the deviation energy without its sampling-noise term. Expressed as a fraction of the sampling noise, after removing the noise of the mean contrast of the other sites, it was 0.028 in ABIDE-I, 0.150 in MDD and 0.172 in SZ. The fraction of this energy captured by the subspace spanned by the deviations of the other sites was 0.100, 0.024 and 0.010: the deviations of a new site could hardly be predicted from those of the other sites.
+
+\textbf{Size-independent measure.} Table~\ref{tab:kappa} gives the quantities behind the measure of Section~2.5. Neither resampling participants with replacement nor flipping the signs of their residuals around the observed group means gave a usable interval: both add a second layer of sampling noise, and the observed values fell below their 2.5th percentiles. The energy of the mean contrast exceeded its noise, $\operatorname{tr}(\operatorname{Var}\bar\Delta)$, only by factors of 1.71, 1.61 and 1.65, so $\hat D$ and $\hat\kappa$ are imprecise (post hoc).
+
+\begin{table}[h]\centering\small
+\caption{Mean energy of the site deviations, $\hat\sigma^2_\eta=(Q-\mathbb E[Q])/\sum_sw_s(1-w_s/W)$, energy of the mean contrast corrected for its noise, $\hat D$, and their ratio $\hat\kappa$ (post hoc).}\label{tab:kappa}
+\begin{tabular}{lccc}
+\toprule
+Cohort & $\hat\sigma^2_\eta$ & $\hat D$ & $\hat\kappa$\\
+\midrule
+ABIDE-I & 0.362 & 0.999 & 0.36\\
+MDD & 2.562 & 1.497 & 1.71\\
+SZ & 2.419 & 2.372 & 1.02\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Heterogeneity along the classifier direction.} For each site $s$, the baseline (reference point of the training participants, standardization, logistic regression with $C=0.001$) was trained on the other sites. Its coefficients were divided by the training standard deviations, which returns them to tangent-space coordinates, and scaled to unit norm, giving $u_{-s}$. The participants of $s$, mapped with the same reference point, were projected on $u_{-s}$; $d_s$ is the difference between the projected patient and control means, with sampling variance $\operatorname{var}_1/n_1+\operatorname{var}_0/n_0$ from the within-group variances of the projections. The $d_s$ were combined with a DerSimonian-Laird model with Q-profile intervals (Table~\ref{tab:dir}; post hoc). Because the reference point and the direction change between folds, the analysis describes the contrast along the direction of each leave-site-out model. The ratio $\hat\tau^2_d/\bar d^2$ divides by the squared random-effects mean, whereas $\hat\kappa$ divides by the noise-corrected energy of the full mean contrast; the two ratios were not compared formally.
+
+\begin{table}[h]\centering\small
+\caption{Case-control contrast projected on the classifier direction learned without each site: weighted mean $\bar d$, between-site variance $\hat\tau^2_d$ with 95\% Q-profile interval, its ratio to $\bar d^2$, and the mean share of a site's contrast energy that lies along the direction.}\label{tab:dir}
+\begin{tabular}{lccccc}
+\toprule
+Cohort & $\bar d$ & $\hat\tau^2_d$ & 95\% interval & $\hat\tau^2_d/\bar d^2$ & Energy share (\%)\\
+\midrule
+ABIDE-I & 0.237 & 0.0043 & 0.0010 to 0.0167 & 0.08 & 0.27 \\
+MDD & 0.112 & 0.0000 & 0.0000 to 0.0066 & 0.00 & 0.07 \\
+SZ & 0.364 & 0.0383 & 0.0117 to 0.7089 & 0.29 & 0.66 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Sensitivity analyses}\label{supp:sens}
+
+\textbf{Between-site variance with intervals and on the logit scale.} Table~\ref{tab:tau} gives the DerSimonian-Laird estimate of $\tau^2$ from the held-out AUCs of all sites of each cohort, with its 95\% Q-profile interval~\citep{viechtbauer2007}, on the AUC and the logit scale~\citep{snell2018} (post hoc).
+
+\begin{table}[h]\centering\small
+\caption{Between-site variance $\hat\tau^2$ of the held-out within-site AUC (fixed $C=0.001$), 95\% Q-profile interval, and median sampling variance of a single site.}\label{tab:tau}
+\begin{tabular}{llccc}
+\toprule
+Cohort & Scale & $\hat\tau^2$ & 95\% interval & Median sampling variance\\
+\midrule
+ABIDE-I & AUC & 0.0021 & 0 to 0.0138 & 0.0049\\
+MDD & AUC & 0 & 0 to 0.0069 & 0.0044\\
+SZ & AUC & 0.0176 & 0.0036 to 0.2406 & 0.0025\\
+ABIDE-I & logit & 0.099 & 0 to 0.413 & 0.176\\
+MDD & logit & 0 & 0 to 0.123 & 0.084\\
+SZ & logit & 0.251 & 0.002 to 21.1 & 0.091\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Prediction intervals on the logit scale.} Combining the nested AUCs on the logit scale, with the interval transformed back to the AUC scale, covered 20 of 27 sites at 80\% and 25 at 95\% with a normal quantile (mean widths 0.24 and 0.36), and 22 and 26 with a $t$ quantile on $k-2$ degrees of freedom; the $t$ intervals in SZ were again too wide to be informative (Table~\ref{tab:logitpi}; post hoc).
+
+\begin{table}[h]\centering\small
+\caption{Sites covered by prediction intervals computed on the logit scale, and mean width on the AUC scale.}\label{tab:logitpi}
+\begin{tabular}{lcccc}
+\toprule
+Cohort & Normal 80\% & Normal 95\% & $t$ 80\% & $t$ 95\%\\
+\midrule
+ABIDE-I & 13/17 (0.24) & 16/17 (0.36) & 14/17 (0.25) & 16/17 (0.39)\\
+MDD & 5/6 (0.21) & 6/6 (0.31) & 5/6 (0.27) & 6/6 (0.48)\\
+SZ & 2/4 (0.29) & 3/4 (0.44) & 3/4 (0.64) & 4/4 (1.00)\\
+All & 20/27 (0.24) & 25/27 (0.36) & 22/27 (0.31) & 26/27 (0.50)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Variants of the prediction interval.} Table~\ref{tab:pivar} compares the planned interval with the other constructions over the 27 cohort-site evaluations (post hoc except the first row). With only the total number of participants known, the coverage judgment was the same at every site as with the group sizes given; the width of the 95\% interval changed by up to 0.101, at KUT in MDD (16 patients and 148 controls, against 63 and 101 assumed).
+
+\begin{table}[h]\centering\small
+\caption{Prediction intervals over the 27 cohort-site evaluations: number containing the observed AUC and mean width on the AUC scale.}\label{tab:pivar}
+\begin{tabular}{lcc}
+\toprule
+Construction & 80\% interval & 95\% interval\\
+\midrule
+Normal quantile, group sizes given (planned) & 20 (0.24) & 25 (0.37)\\
+Without $\hat\tau^2$ & 18 (0.20) & 23 (0.30)\\
+$t$ quantile, $k-2$ degrees of freedom & 22 (0.34) & 26 (0.91)\\
+Logit scale, normal quantile & 20 (0.24) & 25 (0.36)\\
+Logit scale, $t$ quantile & 22 (0.31) & 26 (0.50)\\
+Only the total number known & 20 (0.24) & 25 (0.37)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Resampling within single sites.} Fig.~\ref{fig:null} and Table~\ref{tab:null} give the same-site null distributions of Section~2.4 of the main text (post hoc, with the reading rule fixed before the run). Against the null from the site with the most patients, the rule classified the observed between-site standard deviation as consistent with same-site sampling in MDD and as exceeding it in ABIDE-I and SZ. The width of the null depends on the AUC of the reference site; in ABIDE-I, the reference closest to the cohort mean (UCLA, 0.768) placed the observed value at the 94.75th percentile.
+
+\begin{figure}[h]\centering\includegraphics[width=\linewidth]{figures/figS_sampling_null.pdf}\caption{Between-site standard deviation of the within-site AUC when all sites are drawn from the site with the most patients (histogram, 2,000 replicates; NYU, UTO and KUT), and its observed value (red line).}\label{fig:null}\end{figure}
+
+\begin{table}[h]\centering\small
+\caption{Between-site standard deviation (SD) of the within-site AUC: observed value and same-site null distribution by reference site. Reference sites with the most patients first.}\label{tab:null}
+\begin{tabular}{llccc}
+\toprule
+Cohort & Reference (AUC) & Observed SD & Null 2.5th, 50th, 97.5th & Percentile\\
+\midrule
+ABIDE-I & NYU (0.816) & 0.089 & 0.039, 0.060, 0.086 & 98.8\\
+ & UCLA (0.768) & & 0.042, 0.066, 0.096 & 94.8\\
+ & UM (0.826) & & 0.037, 0.058, 0.084 & 99.0\\
+MDD & UTO (0.654) & 0.040 & 0.025, 0.063, 0.126 & 14.9\\
+ & COI (0.647) & & 0.026, 0.063, 0.138 & 14.1\\
+ & HUH (0.552) & & 0.027, 0.069, 0.143 & 10.4\\
+SZ & KUT (0.827) & 0.113 & 0.012, 0.040, 0.083 & 99.8\\
+ & KTT (0.733) & & 0.014, 0.045, 0.093 & 99.7\\
+ & UTO (0.667) & & 0.014, 0.048, 0.100 & 99.4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Power under between-site variance of method differences.} Table~\ref{tab:ps} repeats the power analysis with a between-site variance of the difference of 0.0005 and with the largest variance estimated in each cohort, and gives the number of sites with the score correlation pooled over classes (as first computed) and within classes (the parameter of the design model; Table~3 of the main text; post hoc).
+
+\begin{table}[h]\centering\small
+\caption{Minimal detectable difference of the random-effects test (simulated) and sites needed for 0.02 and 0.01 at 50 participants per group, by between-site variance $\tau^2_d$ of the difference. Pooled and within-class: correlation of the two methods' scores.}\label{tab:ps}
+\resizebox{\linewidth}{!}{\begin{tabular}{llcccccc}
+\toprule
+Cohort & $\tau^2_d$ & Value & Detectable difference & Sites, 0.02 (pooled) & Sites, 0.02 (within-class) & Sites, 0.01 (within-class)\\
+\midrule
+ABIDE-I & 0 & 0.00000 & 0.039 & 31 & 36 & 144 \\
+ABIDE-I & 0.0005 & 0.00050 & 0.042 & 38 & 44 & 175 \\
+ABIDE-I & largest & 0.00021 & 0.040 & 34 & 40 & 157 \\
+MDD & 0 & 0.00000 & 0.064 & 42 & 46 & 182 \\
+MDD & 0.0005 & 0.00050 & 0.068 & 50 & 54 & 213 \\
+MDD & largest & 0.00047 & 0.067 & 50 & 53 & 211 \\
+SZ & 0 & 0.00000 & 0.055 & 30 & 39 & 154 \\
+SZ & 0.0005 & 0.00050 & 0.062 & 38 & 47 & 185 \\
+SZ & largest & 0.00000 & 0.055 & 30 & 39 & 154 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Shares of the traveling-subject sum of squares.} Computed as incremental sums of squares over the total, sites accounted for 13.9\% when entered after participants and 14.1\% when entered first, against 12.3\% in the main text, where each component is normalized by the sum of the three component sums of squares (post hoc).
+
+\textbf{Global signal regression.} With global signal regression, the within-site AUC of the baseline was $0.637$ in MDD and $0.788$ in SZ (Table~\ref{tab:factorial}), and the twelve configurations differed by at most $0.05$ in MDD and $0.02$ in SZ, as without it.
+
+\section{Criteria fixed before each analysis}\label{supp:criteria}
+
+Table~\ref{tab:criteria} lists every analysis of this study whose decision criterion was written into a dated task document before it was run, with the criterion in short form, the outcome and whether the criterion was met, followed by the analyses made after results were seen. ``Uncertain'' denotes outcomes between the criteria for support and for no support. Analyses that served to choose the direction of the study, including methods that were not pursued, are listed as well.
+
+\begin{small}
+\begin{longtable}{>{\raggedright}p{0.2\linewidth}>{\raggedright}p{0.36\linewidth}>{\raggedright}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}}
+\caption{Criteria fixed before each analysis and their outcomes. Dates are in 2026.}\label{tab:criteria}\\
+\toprule
+Analysis & Criterion & Fixed & Outcome\\
+\midrule
+\endfirsthead
+\toprule
+Analysis & Criterion & Fixed & Outcome\\
+\midrule
+\endhead
+\multicolumn{4}{l}{\textit{Data}}\\
+Signal in SRPBS (S1) & Within-site AUC at least 0.60 in MDD and 0.65 in SZ & 24 Nov & 0.613 and 0.786; met\\
+Confounds alone (S1) & AUC of motion, age or sex alone within $0.5\pm0.10$ & 24 Nov & Met in MDD; motion (0.61) and age (0.62) flagged in SZ\\
+Traveling-subject runs (S1) & Run identifies its participant in at least 60\% & 26 Nov & 99.5\%; met\\
+\multicolumn{4}{l}{\textit{Representation, site handling and models}}\\
+Representation (S2) & Gain at least 0.02 in all cohorts (one at least 0.03) for support; below 0.01 in all for none & 25 Nov & $+0.011$, $+0.013$, $+0.011$; uncertain\\
+Published deep models (S2) & ``Better'' if at least 0.02 above R3+M0 in two cohorts with interval above 0 & 25 Nov & No model better\\
+Tangent space in the BNT protocol (S2) & Not below BNT by more than 0.01 & 26 Nov & $+0.050$ (authors' data), $+0.018$ (ours); met\\
+Filter-bank tangent space & At least 0.02 in two cohorts & 26 Nov & Not supported\\
+Relative amplitude & At least 0.02 in two cohorts & 26 Nov & $+0.006$ to $+0.014$; uncertain\\
+Consistent connections & Selection overlap 0.10 above the largest weights in all cohorts; held-out effect above pooled $t$ in two & 26 Nov & Not supported\\
+\multicolumn{4}{l}{\textit{Scanner bias (Section 3.4)}}\\
+Reliability & Corrected split-half correlation at least 0.6 (reliable), below 0.3 (unreliable) & 26 Nov & 0.41; partly reliable\\
+Shared subspace & Median enrichment at least 2 and corrected capture at least 0.2 & 26 Nov & 8.8 and 0.29; met\\
+Visible in control differences & All matched pairs rank in the top 5\% & 26 Nov & Partly visible\\
+Projection gain & At least 0.01 in both cohorts and 0.02 in one & 26 Nov & $-0.005$, $+0.011$; uncertain (estimate $\pm0.01$ written after the HUH fold of MDD, which changed by $-0.024$)\\
+Projection against site labels & At least 0.01 in both cohorts & 26 Nov & Uncertain\\
+Operating points after projection & One fewer under-covered cell and $+0.03$ in both & 26 Nov & Not improved\\
+\multicolumn{4}{l}{\textit{Heterogeneity (Section 3.3, S6)}}\\
+Heterogeneity, resampling with replacement & $p<0.05$ per cohort & 26 Nov & MDD 0.026 met; SZ 0.073 not met; ABIDE-I 0.128 not met (27 Nov). Rerun with an independent implementation of the same test (1,000 resamples, seed 0, different order of draws): MDD 0.023; 97.8th percentile in the later study\\
+Concentration in scanner subspace & Above the 95th null percentile & 26 Nov & MDD met\\
+Predictable deviations (split-half) & Captured fraction of at least 0.3 in MDD and SZ & 27 Nov & 0.024 and 0.010; not feasible\\
+Severity & Explained fraction of at least 0.5 above the permutation null & 27 Nov & $-0.23$; not explained\\
+Power analysis (Section 2.7) & Design and planning values fixed in advance; wording rules for heterogeneity; no pass criterion for the design table & 27 Nov & Carried out as planned; in revision (28 Nov, post hoc) the score correlation changed from pooled to within classes, and the sites needed for 0.02 from 30 to 42 to 36 to 46\\
+Test calibration & False-positive rate in $[0.02, 0.08]$ in all cohorts & 27 Nov & 0 to 0.5\%; not met\\
+Sign-flip calibration & As above, under both data-generating schemes; expected real-data results written beforehand, run not blind & 27 Nov & 3 of 200 (1.5\%, 95\% interval 0.3\% to 4.3\%) in two cohorts under one scheme; not met\\
+\multicolumn{4}{l}{\textit{New-site AUC and method comparisons (Sections 3.2, 3.6)}}\\
+Prediction intervals & Retrospective coverage: 80\% interval 19 to 25 of 27 sites, 95\% at least 24 & 27 Nov & 20 and 25; met\\
+Pooled AUC on a published split (S3) & Best pooled AUC at least 0.69 & 27 Nov & 0.616; not met\\
+Intervals from test participants & False-positive rate above 0.10 flags optimism & 27 Nov & At most 5.5\%; not flagged\\
+Same-site resampling (S7) & Observed between-site SD within the 2.5th to 97.5th percentiles of the null from the site with the most patients & 28 Nov & ABIDE-I 98.8th, exceeds (94.75th with UCLA as reference); MDD 14.9th, consistent; SZ 99.75th, exceeds\\
+\multicolumn{4}{l}{\textit{Local labels, covariates, thresholds (S4, S5)}}\\
+A few local labels & Best method at least 0.02 above the pooled model in MDD and SZ & 26 Nov & $+0.054$, $+0.017$; not met\\
+Shrinkage by heterogeneity & At least 0.01 over the best alternative in two cohorts & 26 Nov & Not supported\\
+Subspace adaptation & At least 0.02 over centered regression in MDD and SZ & 27 Nov & Not supported\\
+Local gain beyond two sites & Mean of COI, HUH, UTO at least 0.01 & 27 Nov & $+0.017$; met\\
+Covariates & Gain after adjustment at least 75\% of before and at least 0.02 & 27 Nov & $+0.032$ to $+0.040$; covariates do not explain\\
+Fixed shrinkage & Worst-site value $+0.03$ and fewer under-covered cells & 27 Nov & Uncertain\\
+Threshold loss & At most 0.02 in ABIDE-I and MDD & 27 Nov & $+0.003$, $-0.008$; met (with recomputed reference points $+0.006$, $+0.005$)\\
+Centering (S5) & Between-site SD of sensitivity and specificity at least 30\% lower and balanced accuracy at most 0.01 lower, in at least two cohorts & 28 Nov & Computed draw by draw on the same remaining participants: met in no cohort (21\%, 16\%, 47\% for specificity); averaging sites over draws first had met it in ABIDE-I\\
+Ranking against location (S5) & Location explains more variance of balanced accuracy than AUC, and location loss varies more than the ranking ceiling & 28 Nov & Mainly ranking ($R^2$ 0.87 against $<0.001$); with midpoint location, 0.16 (post hoc correction, S5)\\
+Shifts predicted by traveling subjects (S5) & Same sign in at least 5 of 6 pairs and median ratio at least 0.5 & 28 Nov & 4 of 6, median 0.87; partial\\
+Control-only threshold & Specificity at least $1-\alpha-0.02$; sensitivity at least 0.4 & 27 Nov & Specificity met; sensitivity 0.32 in MDD\\
+Joint offset and prevalence & At least 0.02 over the best unlabeled baseline in two cohorts & 26 Nov & Not supported\\
+Class-conditional conformal sets & Coverage, halving of under-covered cells, informative sets & 26 Nov & First met; others not\\
+\midrule
+\multicolumn{4}{l}{\textit{Analyses made after results were seen (descriptive only)}}\\
+\multicolumn{4}{p{0.95\linewidth}}{Default against out-of-site threshold on the same scores (Section 3.5, Table~\ref{tab:thr}); prediction intervals with a $t$ quantile and on the logit scale (Section 3.2, Table~\ref{tab:logitpi}); diagnosis of the width of the resampling null that preceded the sign-flip test (Section 2.5); Q-profile intervals of $\tau^2$ (Table~\ref{tab:tau}); the size-independent measure $\hat\kappa$ (Table~\ref{tab:kappa}). One choice was fixed after the main analysis but before the results it affects: the fixed $C=0.001$. The order-of-magnitude estimate for the scanner projection was written after one fold of that comparison and before the others.}\\
+\multicolumn{4}{p{0.95\linewidth}}{Post hoc revision calculations (28 Nov, descriptive). Perturbation variability and the denominator signal-to-noise ratio for $\hat\kappa$, one-dimensional heterogeneity along the classifier direction, power and sample-size sensitivity, the mapping from injected heterogeneity to the observed moment ratio, layer-specific references for threshold calibration, prediction intervals given only total site enrollment, site-by-diagnosis summaries, and sequential sums of squares for traveling participants. The within-class correlation check of the design variance was also post hoc. A comparison of location spread before and after scanner projection had a reading rule written beforehand but was not judged, because it compares scores from different outer models.}\\
+\bottomrule
+\end{longtable}
+\end{small}
+
+\textbf{Reading the table: an example.} Centering on local controls (Section~\ref{supp:operating}) shows the difference between an added analysis whose criterion was written beforehand and an interpretation made after the results were seen. The analysis was added after the main results, but its reading rule was written on 28 November before it ran: the between-site standard deviations of sensitivity and of specificity should both fall by at least 30\%, with mean balanced accuracy at most 0.01 lower, in at least two cohorts. The result, met in no cohort, is therefore a judgement against that rule. When the earlier comparison was found to evaluate the two thresholds on different participants, the comparison was repeated on the same participants under the unchanged rule, and both readings are listed above. Two statements in Section~\ref{supp:operating} and in Section~4.1 of the main text, that centering aligns the controls rather than the midpoint between patients and controls, and that 15 controls add a specificity noise of about 0.1 to each deployment, were formed after the numbers were seen. They are interpretations: they agree with the three cohorts, but no criterion was set for them in advance.
+
+\section{Closest previous studies}\label{supp:prior}
+
+Table~\ref{tab:prior} lists the studies closest to ours, with the question each answered and what the present analyses add.
+
+\begin{small}
+\begin{longtable}{>{\raggedright}p{0.16\linewidth}>{\raggedright}p{0.2\linewidth}>{\raggedright}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}}
+\caption{Closest previous studies and what this study adds.}\label{tab:prior}\\
+\toprule
+Study & Data and evaluation & Question & Added here\\
+\midrule
+\endfirsthead
+\toprule
+Study & Data and evaluation & Question & Added here\\
+\midrule
+\endhead
+\citet{varoquaux2018} & Simulations and several cohorts; one test set or cross-validation & Sampling error of an accuracy estimate & Between-site variance of new-site AUC set against the sampling error of each held-out site; same-site resampling reference; site-level power of method comparisons\\
+\citet{dadi2019} & Six cohorts; random participant splits & Which connectome pipeline predicts best & Leave-one-site-out; whether differences between methods can be resolved\\
+\citet{traut2022} & ABIDE I/II and new sites; blinded challenge, pooled AUC & Attainable AUC of autism biomarkers & Within-site AUC at 27 held-out sites with prediction intervals\\
+\citet{king2019} & ABIDE I/II; case-control tests per site and agreement of each site with the rest & Consistency of connectivity differences across sites & Site deviations of the contrasts measured against their sampling noise\\
+\citet{benkarim2022} & Four ABIDE and three HBN sites; propensity-score strata & Effect of population diversity on out-of-distribution AUC & Differences between natural sites in the case-control contrast itself\\
+\citet{yamashita2019} & SRPBS and traveling subjects; effects on connectivity & Size of measurement and sampling bias & Effect of removing measurement bias on held-out within-site AUC; prediction by measurement bias of score shifts between protocol-matched sites\\
+\citet{yamashita2020} & SRPBS MDD; discovery against independent sites, pooled AUC & Generalization of a depression marker & Per-site evaluation of the open release (Section~\ref{supp:split})\\
+\citet{riley2016,debray2017} & Clinical prediction models; clusters or studies & Random-effects summary and prediction interval of the C statistic & Application to multi-site fMRI diagnosis with few sites; coverage at held-out sites; number of sites for method comparisons\\
+\citet{riley2016} (recalibration) & Clinical prediction models; countries or clusters & Whether intercept and calibration slope transport between populations & Location of scores relative to the threshold at case-control sites, its relation to per-site sensitivity and specificity, and whether scanner bias predicts it\\
+\citet{xin2026,kia2022} & Structural MRI and normative models; a few participants or controls of a new site & Harmonizing features of a new site, or recalibrating a normative model; ComBat-Predict also reports a classification AUC on normative scores & Adaptation at the level of classifier scores: effect of centering on a few local controls and of a quantile threshold on per-site sensitivity and specificity at a fixed threshold\\
+\citet{vovk2012,tong2018} & Theory and simulation; exchangeable calibration samples & Label-conditional conformal and Neyman-Pearson thresholds & Mean specificity and the cost in sensitivity at case-control fMRI sites (Section~\ref{supp:operating})\\
+\bottomrule
+\end{longtable}
+\end{small}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

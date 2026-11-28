@@ -1,0 +1,130 @@
+{
+  "task": "T26",
+  "seed": 0,
+  "alpha": 0.05,
+  "target": 0.8,
+  "design_repeats": 2000,
+  "design_auc": 0.7,
+  "design_per_class": [
+    20,
+    50,
+    100
+  ],
+  "design_high_correlation": 0.95,
+  "case_control_counts": {
+    "ABIDE-I": {
+      "CALTECH": {
+        "control": 18,
+        "case": 19
+      },
+      "CMU": {
+        "control": 13,
+        "case": 14
+      },
+      "KKI": {
+        "control": 28,
+        "case": 20
+      },
+      "LEUVEN": {
+        "control": 34,
+        "case": 29
+      },
+      "MAX_MUN": {
+        "control": 28,
+        "case": 24
+      },
+      "NYU": {
+        "control": 100,
+        "case": 75
+      },
+      "OHSU": {
+        "control": 14,
+        "case": 12
+      },
+      "OLIN": {
+        "control": 15,
+        "case": 19
+      },
+      "PITT": {
+        "control": 27,
+        "case": 29
+      },
+      "SBL": {
+        "control": 15,
+        "case": 15
+      },
+      "SDSU": {
+        "control": 22,
+        "case": 14
+      },
+      "STANFORD": {
+        "control": 20,
+        "case": 19
+      },
+      "TRINITY": {
+        "control": 25,
+        "case": 22
+      },
+      "UCLA": {
+        "control": 44,
+        "case": 54
+      },
+      "UM": {
+        "control": 74,
+        "case": 66
+      },
+      "USM": {
+        "control": 25,
+        "case": 46
+      },
+      "YALE": {
+        "control": 28,
+        "case": 28
+      }
+    },
+    "MDD": {
+      "COI": {
+        "control": 87,
+        "case": 48
+      },
+      "HKH": {
+        "control": 8,
+        "case": 7
+      },
+      "HRC": {
+        "control": 49,
+        "case": 16
+      },
+      "HUH": {
+        "control": 64,
+        "case": 55
+      },
+      "KUT": {
+        "control": 148,
+        "case": 16
+      },
+      "UTO": {
+        "control": 92,
+        "case": 59
+      }
+    },
+    "SZ": {
+      "KTT": {
+        "control": 56,
+        "case": 30
+      },
+      "KUT": {
+        "control": 148,
+        "case": 39
+      },
+      "SWA": {
+        "control": 95,
+        "case": 13
+      },
+      "UTO": {
+        "control": 92,
+        "case": 35
+      }
+    }
+  }
+}
