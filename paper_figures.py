@@ -168,15 +168,15 @@ def fig_ts():
                 ax.barh(i, f, left=left, color=col, height=0.6, edgecolor='white', lw=1)
                 if f > 0.15:
                     ax.text(left + f / 2, i, f'{f:.2f}', ha='center', va='center', fontsize=7, color='white')
-                if comp == 'day':
-                    ax.text(left + f / 2, i + 0.36, 'day', ha='center', va='top', fontsize=7, color=RED)
+                if comp in ('site', 'day'):  # too narrow for a number inside the bar
+                    ax.text(left + f / 2, i + 0.36, f'{comp} {f:.2f}', ha='center', va='top', fontsize=7, color=RED)
                 left += f
     ax.set_yticks([0, 1], ['12 sites', 'one site,\n5 days'])
     ax.set_xlim(0, 1); ax.set_xlabel('Share of sum of squares')
-    ax.set_ylim(1.7, -0.75)
-    for x, lab, ha in ((0.0, 'participant', 'left'), (0.415, 'site', 'center'), (0.74, 'residual', 'center')):
-        ax.text(x, -0.36, lab, ha=ha, va='bottom', fontsize=7, color=RED if lab == 'site' else INK2)
-    ax.set_title('a  Variance shares', loc='left', fontweight='bold', pad=14)
+    ax.set_ylim(1.7, -0.65)
+    for x, lab in ((0.18, 'participant'), (0.74, 'residual')):
+        ax.text(x, -0.36, lab, ha='center', va='bottom', fontsize=7, color=INK2)
+    panel_title(ax, 'a', 'Variance shares')
     ax = fig.add_subplot(gs[0, 1])
     a2 = a[a.section == 'A2']
     for site, g in a2.groupby('site'):
@@ -186,8 +186,8 @@ def fig_ts():
     ax.axhline(0.2, color=INK2, lw=0.6, ls=(0, (3, 2)))
     ax.text(10, 0.19, 'criterion 0.2', ha='right', va='top', fontsize=7, color=INK2)
     ax.set_xlabel('Rank $q$ of the scanner subspace'); ax.set_ylabel('Captured share of\nleft-out bias (corrected)')
-    ax.set_ylim(0, 0.8); tidy(ax)
-    ax.legend(loc='upper left', frameon=False, fontsize=7)
+    ax.set_ylim(0, 0.9); tidy(ax)
+    ax.legend(loc='upper left', frameon=False, fontsize=7, borderaxespad=0.1)
     panel_title(ax, 'b', 'Shared subspace')
     ax = fig.add_subplot(gs[0, 2])
     auc = auc[~auc.site.isin(['pooled', 'mean_within_site'])]
@@ -200,10 +200,10 @@ def fig_ts():
         x = k + np.linspace(-0.25, 0.25, len(g))
         ax.scatter(x, g.d, s=14, color=col, alpha=0.45, lw=0, zorder=3)
         mean_marker(ax, k, g.d.mean(), col, ms=7)
-        ax.text(k + 0.34, g.d.mean(), f'{g.d.mean():+.3f}', fontsize=7, va='center')
-    ax.text(1.45, 0.0, 'predicted\n$\\pm$0.01', fontsize=7, color=INK2, va='center')
+        ax.text(k + 0.34, g.d.mean(), f'{g.d.mean():+.3f}'.replace('-', '\u2212'), fontsize=7, va='center')
+    ax.text(2.06, -0.0095, 'predicted\n\u00b10.01', fontsize=7, color=INK2, ha='right', va='bottom', linespacing=1.1)
     ax.set_xticks([0, 1], ['SRPBS MDD', 'SRPBS SZ']); ax.set_xlim(-0.5, 2.1)
-    ax.set_ylabel('Held-out AUC change\n(projection minus baseline)'); tidy(ax)
+    ax.set_ylabel('Change in within-site AUC'); tidy(ax)
     panel_title(ax, 'c', 'Removing scanner bias')
     fig.subplots_adjust(left=0.09, right=0.99, top=0.88, bottom=0.2)
     save(fig, 'fig4_traveling')
@@ -219,7 +219,7 @@ def fig_methods():
     order = list(names.values())
     t['name'] = [names[(m, b)] for m, b in zip(t.method, t.baseline)]
     t['delta'] = np.where(t.method == 'R3+M0', -t.d, t.d)  # every comparison as alternative minus tangent-space baseline
-    fig, axes = plt.subplots(2, 4, figsize=(7.2, 5.0), gridspec_kw=dict(height_ratios=[1.25, 1], hspace=0.42, wspace=0.12))
+    fig, axes = plt.subplots(2, 4, figsize=(7.2, 5.0), gridspec_kw=dict(height_ratios=[1.25, 1], hspace=0.52, wspace=0.12))
     for k, (c, name) in enumerate(COHORTS4):
         ax = axes[0, k]
         g = t[t.cohort == c]
@@ -236,7 +236,7 @@ def fig_methods():
         if k == 1:
             ax.set_xlabel('Within-site AUC difference at each site (alternative minus tangent space)', x=1.05)
         tidy(ax, 'x'); panel_title(ax, 'abcd'[k], name)
-        ax.text(mde, -0.95, f'$\\pm${mde:.3f}', fontsize=7, color=INK2, ha='center', va='center')
+        ax.text(mde + 0.012, -0.95, f'\u00b1{mde:.3f}', fontsize=7, color=INK2, ha='left', va='center')
         ax.set_ylim(-1.3, len(order) - 0.4)
         ax = axes[1, k]
         for test, col, lab in (('random_effects_z', BLUE, 'random-effects $z$'), ('site_t', BLUE_DARK, 'site-level $t$'),
@@ -250,7 +250,7 @@ def fig_methods():
             ax.set_xlabel(r'True mean difference $\delta$ in within-site AUC', x=1.05)
         if k == 0:
             ax.set_ylabel('Rejection rate')
-            ax.legend(loc='lower right', frameon=False, fontsize=7, handlelength=1.5)
+            fig.legend(*ax.get_legend_handles_labels(), loc='center', ncol=3, frameon=False, fontsize=7, handlelength=1.5, bbox_to_anchor=(0.565, 0.462))
         else:
             ax.set_yticklabels([])
         tidy(ax); panel_title(ax, 'efgh'[k], name)
@@ -300,8 +300,8 @@ def fig_pooled():
         ax.barh(k, w, height=0.5, color=BLUE, ec='white', lw=0.8, zorder=3)
         ax.barh(k, x, left=w, height=0.5, color=RED, ec='white', lw=0.8, zorder=3)
         ax.text(w + x + 0.006, k, f"{diff[(c, 'R10', 'pooled')]:.3f}", va='center', fontsize=7, color=INK)
-    ax.set_yticks(range(4), names[::-1]); ax.set_xlim(0, 0.31); ax.set_xticks([0, 0.1, 0.2, 0.3]); ax.set_ylim(-0.6, 3.6)
-    ax.set_xlabel('Gain in pooled AUC, R minus L'); tidy(ax, 'x'); panel_title(ax, 'c', 'Parts of the gain')
+    ax.set_yticks(range(4), names[::-1]); ax.set_xlim(0, 0.32); ax.set_xticks([0, 0.1, 0.2]); ax.set_ylim(-0.6, 3.6)
+    ax.set_xlabel('Pooled AUC, R minus L'); tidy(ax, 'x'); panel_title(ax, 'c', 'Parts of the difference')
     handles = [Line2D([], [], ls='', marker='o', ms=6, color=BLUE, mec='white', label='within-site'),
                Line2D([], [], ls='', marker='o', ms=6, color=RED, mec='white', label='pooled'),
                Line2D([], [], ls='', marker='o', ms=5.5, mfc='white', mec=RED, mew=1.2, label='pooled, scores centered'),
