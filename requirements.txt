@@ -8,6 +8,9 @@ torch==2.10.0
 nilearn==0.14.1
 nibabel==5.5.0
 antspyx==0.6.3
+joblib==1.5.3
+threadpoolctl==3.6.0
+neuroCombat==0.2.12
 pytest==9.1.1
 # Only for the published deep models (published_methods_benchmark.py)
 omegaconf==2.3.0

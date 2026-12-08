@@ -27,6 +27,9 @@ SRPBS_SUBJECTS = Path("outputs/T21/subjects.csv")
 SRPBS_DERIVED = Path.home() / "datasets_cache/SRPBS_derived/T21"
 ABIDE_SUBJECTS = abide.OUT / "subjects.csv"
 ABIDE_TIMESERIES = abide.ROOT / "rois_cc200"
+# T42：ABIDE-II 被试表与删帧后的 Gordon+皮下 352 区时间序列（abide2_replication.py prepare 写出）。
+ABIDE2_SUBJECTS = Path("outputs/T42/subjects.csv")
+ABIDE2_TS = Path.home() / "datasets_cache/ABIDE_derived/T42/ts"
 PANELS = (("MDD", "nogsr"), ("MDD", "gsr"), ("SZ", "nogsr"), ("SZ", "gsr"), ("ABIDE-I", "pcp"))
 PRIMARY = (("MDD", "nogsr"), ("SZ", "nogsr"), ("ABIDE-I", "pcp"))
 REPRESENTATIONS = ("R1", "R2", "R3", "R4")
@@ -36,7 +39,9 @@ WORKERS = 8
 
 
 def cohort_table(cohort):
-    if cohort == "ABIDE-I":
+    if cohort == "ABIDE-II":
+        table = pd.read_csv(ABIDE2_SUBJECTS, dtype={"subject_id": str})[["subject_id", "site", "label", "n_zero_roi"]]
+    elif cohort == "ABIDE-I":
         source = pd.read_csv(ABIDE_SUBJECTS)
         label = source.DX_GROUP.eq(1).astype(int)
         assert set(source.DX_GROUP) == {1, 2} and source.label.eq(label).all()
@@ -69,13 +74,18 @@ def shrink_corr(ts):
 
 def prepare_cohort(cohort, variant):
     table = cohort_table(cohort)
-    if cohort != "ABIDE-I":
+    if cohort in TASKS:
         keep = np.load(SRPBS_DERIVED / "kept_roi.npy")
     r1, correlations, logs = [], [], []
     zero = 0
     for row in table.itertuples(index=False):
         if cohort == "ABIDE-I":
             ts = np.loadtxt(ABIDE_TIMESERIES / f"{row.subject_id}_rois_cc200.1D", skiprows=1)
+            corr_z, n_zero = abide.fisher_features(ts)
+            assert n_zero == row.n_zero_roi
+            zero += n_zero > 0
+        elif cohort == "ABIDE-II":
+            ts = np.load(ABIDE2_TS / f"{row.subject_id}.npy")
             corr_z, n_zero = abide.fisher_features(ts)
             assert n_zero == row.n_zero_roi
             zero += n_zero > 0

@@ -1,14 +1,14 @@
 \begin{table}[t]\centering\small
-\caption{Number of sites needed to detect a difference in mean within-site AUC of 0.02 or 0.01 between two methods with a random-effects test (one-sided $\alpha=0.05$, power 0.8), assuming independent site differences with no between-site variance and within-site AUC 0.70. $r$: correlation of the two methods' scores within classes; the observed values are those between tangent space and correlation features, averaged over classes and sites, and 0.95 is typical of two settings of the same model. With a between-site variance of the difference of 0.0005, 0.02 requires 44 to 54 sites at 50 participants per group (Supplementary Section~S7).}\label{tab:design}
-\resizebox{\linewidth}{!}{\begin{tabular}{rcccccccc}
+\caption{Number of sites needed to detect a difference in within-site AUC of 0.02 or 0.01 between two methods with a random-effects test (one-sided $\alpha=0.05$, power 0.8), from Eqs.~(\ref{eq:sites}) and~(\ref{eq:v}), assuming independent site differences with no between-site variance and within-site AUC 0.70. In parentheses: correlation of the two methods' scores within classes; the observed values are those between tangent space and correlation features, averaged over classes and sites, and 0.95 lies within the range of 0.89 to 0.99 observed between two losses on the same representation. With a between-site variance of the difference of 0.0005, 0.02 requires 42 to 53 sites at 50 participants per group (Supplementary Section~S7).}\label{tab:design}
+\resizebox{\linewidth}{!}{\begin{tabular}{rcccccccccc}
 \toprule
- & \multicolumn{2}{c}{ABIDE-I, $r=0.62$} & \multicolumn{2}{c}{MDD, $r=0.51$} & \multicolumn{2}{c}{SZ, $r=0.59$} & \multicolumn{2}{c}{$r=0.95$} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
-Per group and site & 0.02 & 0.01 & 0.02 & 0.01 & 0.02 & 0.01 & 0.02 & 0.01 \\
+ & \multicolumn{2}{c}{ABIDE-I (0.62)} & \multicolumn{2}{c}{MDD (0.51)} & \multicolumn{2}{c}{SZ (0.59)} & \multicolumn{2}{c}{ABIDE-II (0.64)} & \multicolumn{2}{c}{Same representation (0.95)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Per group and site & 0.02 & 0.01 & 0.02 & 0.01 & 0.02 & 0.01 & 0.02 & 0.01 & 0.02 & 0.01 \\
 \midrule
-20 & 97 & 385 & 120 & 480 & 103 & 410 & 18 & 70 \\
-50 & 36 & 144 & 46 & 182 & 39 & 154 & 6 & 23 \\
-100 & 18 & 70 & 23 & 89 & 19 & 75 & 3 & 11 \\
+20 & 96 & 383 & 120 & 477 & 102 & 408 & 92 & 367 & 18 & 70 \\
+50 & 36 & 143 & 45 & 180 & 39 & 153 & 35 & 137 & 6 & 23 \\
+100 & 18 & 70 & 23 & 89 & 19 & 75 & 17 & 67 & 3 & 11 \\
 \bottomrule
 \end{tabular}}
 \end{table}

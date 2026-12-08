@@ -1,0 +1,39 @@
+\begin{table}[tbp]
+\centering\renewcommand{\baselinestretch}{1}\scriptsize\selectfont
+\caption{Quantities and reference standards for evaluation on held-out sites, in the notation of Sections~\ref{sec:evaluation} to~\ref{sec:pi}. Source: this study, or the work a quantity is taken from.}\label{tab:defs}
+\setlength{\tabcolsep}{4pt}\makebox[\linewidth][c]{\begin{tabular}{>{\raggedright}p{3.5cm}>{\raggedright}p{9.3cm}>{\raggedright\arraybackslash}p{3.3cm}}
+\toprule
+Quantity & Definition & Source\\
+\midrule
+\multicolumn{3}{l}{\textit{Discrimination and the pooled AUC}}\\
+Within-site AUC at site $s$, $\mathrm{AUC}_{W,s}$ & AUC over the patient-control pairs of held-out site $s$ (cluster-specific C statistic); unchanged by a shift of all its scores; measures discrimination & \citet{vanklaveren2014}; notation of \citet{hu2026}\\
+Within-site AUC, $\mathrm{AUC}_W$ & Mean of $\mathrm{AUC}_{W,s}$ over the $K$ held-out sites, with equal weight; primary metric & \citet{hu2026}\\
+Pair-weighted within-site AUC, $\widetilde{\mathrm{AUC}}_W$ & AUC over all within-site patient-control pairs (within-cluster concordance), $\sum_s\omega_s\mathrm{AUC}_{W,s}$ with $\omega_s\propto a_st_s$ & \citet{vanklaveren2014}\\
+Between-site AUC, $\mathrm{AUC}_B$ & AUC over pairs whose patient and control come from different held-out sites & \citet{hu2026}\\
+Cross-site pair share, $\pi$ & Fraction of all patient-control pairs that are cross-site & This study\\
+Cross-site gap, $G$ & $\mathrm{AUC}_B-\widetilde{\mathrm{AUC}}_W$, so that $\mathrm{AUC}_{\mathrm{pooled}}=\widetilde{\mathrm{AUC}}_W+\pi G$ (Eq.~\ref{eq:pooled}) & This study\\
+Centered pooled AUC, $\mathrm{AUC}_{\mathrm{cen}}$ & Pooled AUC of $f_i-\bar f_{s(i)}$, with $\bar f_s$ the mean score of all participants of site $s$; needs no labels and keeps $\widetilde{\mathrm{AUC}}_W$ & This study\\
+\addlinespace
+\multicolumn{3}{l}{\textit{Location and thresholds}}\\
+Location & Position of a site's scores relative to the threshold, moved by site-level shifts such as $w^\top u_s$ and the fold offset; leaves $\mathrm{AUC}_{W,s}$ unchanged & This study\\
+Fold offset & Score that the model refitted in one fold gives to a fixed input, such as the training grand mean & This study\\
+Out-of-site threshold, $t^{\mathrm{oos}}$ & Maximizes balanced accuracy on out-of-site scores of the training sites; no labels of the new site & This study\\
+Control location, $\ell^{\mathrm c}_s$ & $(\bar f_{sT}-t^{\mathrm{oos}})/\sigma_s$; sets specificity & This study\\
+\addlinespace
+\multicolumn{3}{l}{\textit{Site corrections}}\\
+Discrimination change, location change & $\Delta\widetilde{\mathrm{AUC}}_W$ and $\Delta G$ between two arms on the same participants; $\Delta\mathrm{AUC}_{\mathrm{pooled}}=\Delta\widetilde{\mathrm{AUC}}_W+\pi\,\Delta G$ (Eq.~\ref{eq:change}) & This study\\
+Score centering, S & Scores minus each site's mean score; reference for removing location alone & This study\\
+Traveling-subject bias, $u^{\mathrm{TS}}_s$ & Site term of $x_{is}=\theta_i+u^{\mathrm{TS}}_s+\varepsilon_{is}$ in the same participants scanned at different sites; scanner and protocol part of the site shift $u_s$ & Design of \citet{yamashita2019}\\
+\addlinespace
+\multicolumn{3}{l}{\textit{Method comparisons and between-site variation}}\\
+Minimum sites, $K_\delta$ & Fewest sites that detect a mean difference $\delta$ with power 0.8 (Eq.~\ref{eq:sites}) & This study\\
+Sampling variance of a method difference, $v_s$, $v$ & Paired DeLong variance of the difference in within-site AUC at site $s$; its planning value $v$ for $m$ participants per group and score correlation $\rho_f$ (Eq.~\ref{eq:v}) & \citet{delong1988}; Eq.~\ref{eq:v}, this study\\
+Between-site variance of a method difference, $\tau^2_d$ & Variance of the true difference in within-site AUC between two methods from site to site, beyond sampling, by DerSimonian-Laird & \citet{dersimonian1986}\\
+Minimal detectable difference, $\delta_{80}$ & Smallest true mean difference in within-site AUC that the one-sided random-effects $z$ test detects with power 0.8 at a cohort's sites & This study\\
+Rank-agreement reference & Kendall's $\tau$ of two cohorts' method rankings under test-participant sampling alone & This study\\
+Between-site variance of discrimination, $\tau^2$ & Variance of $\mathrm{AUC}_{W,s}$ between sites beyond sampling, by DerSimonian-Laird & \citet{dersimonian1986}\\
+New-site prediction interval & Interval for the observed AUC of a new site from the other sites, given its numbers of patients and controls (Suppl.\ S7) & \citet{higgins2009}\\
+Same-site null & Between-site standard deviation of $\mathrm{AUC}_{W,s}$ when every site is redrawn, at its own group sizes, from the scores of one reference site & This study\\
+\bottomrule
+\end{tabular}}
+\end{table}

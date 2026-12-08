@@ -1,0 +1,2 @@
+cohort,n_sites,mean_location_loss,sample_sd_midpoint_location,sample_sd_dprime_half,sample_sd_control_location,population_sd_midpoint_location,population_sd_dprime_half,population_sd_control_location,approx_centered_midpoint_sd
+ABIDE-II,13,0.05563048548707147,0.6631002051403448,0.19326462440586376,0.6656377872792141,0.6370860698213879,0.18568264501166726,0.6395240998795432,0.32251803316001765
